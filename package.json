@@ -8,7 +8,7 @@
   "description": "Rede Labirinto — puzzle de roteamento em pt-BR: conecte a origem ao destino desviando de nós comprometidos e aprenda conceitos reais de redes (roteamento, latência, DNS, firewall, BGP) jogando. 100% local, offline, sem conta.",
   "devDependencies": {
     "@eslint/js": "9.39.2",
-    "@tailwindcss/vite": "4.1.17",
+    "@tailwindcss/vite": "4.3.5",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "16.3.0",
     "@testing-library/user-event": "14.6.1",
