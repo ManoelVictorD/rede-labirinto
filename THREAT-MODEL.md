@@ -185,3 +185,19 @@ aplica está no §6 com o motivo.
   verificada item a item (seção 1 + seção 3); console totalmente silencioso
   por leitura real com Playwright headless (0 mensagens); teste adversário
   em `docs/TESTE-ADVERSARIO.md` sem vetor burlado.
+- **2026-12-10 — achados do OSSF Scorecard (A18, P2 — melhoria, não
+  bloqueiam o deploy):** 4 alertas abertos no code scanning, todos da
+  ferramenta Scorecard (nenhum do Semgrep nem do CodeQL, que estão com 0
+  findings):
+  - `FuzzingID` — sem integração com OSS-Fuzz/ClusterFuzzLite: o jogo é
+    um site estático e a superfície de entrada é coberta pelos testes
+    adversariais (`tests/adversarial.test.ts`).
+  - `CIIBestPracticesID` — sem selo CII Best Practices: repositório
+    criado hoje; o selo é um passo futuro, não um controle de segurança.
+  - `MaintainedID` — repositório criado em 10/12/2026: o check precisa
+    de histórico de atividade, que ainda não existe.
+  - `CodeReviewID` — sem revisão por PR: por desenho (baseline A15
+    proíbe exigir PR; os pushes vão via API com CI bloqueante).
+  O mesmo estado existe no repositório de referência dosimetria-lgpd
+  (3 dos 4 alertas abertos lá), e a baseline A18 registra o motivo aqui
+  em vez de bloquear o deploy.
