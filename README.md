@@ -68,7 +68,7 @@ npm run build   # build de produção (tsc + Vite)
 npm run dev     # servidor de desenvolvimento
 ```
 
-Requer Node ≥ 24.22.3 (release de segurança de 01/dez/2026 — baseline A32).
+Requer Node ≥ 24.24.0 (release de segurança de 09/dez/2026 — baseline A32).
 
 ## Arquitetura
 

@@ -201,3 +201,4 @@ aplica está no §6 com o motivo.
   O mesmo estado existe no repositório de referência dosimetria-lgpd
   (3 dos 4 alertas abertos lá), e a baseline A18 registra o motivo aqui
   em vez de bloquear o deploy.
+- **2026-12-10 — baseline v2.7 (A32):** Node 24.22.3 → 24.24.0 (release de segurança de 09/dez/2026, 17 CVEs) — `engines`, CI (`setup-node`), pages.yml e README; CI re-verificado verde no novo HEAD.
