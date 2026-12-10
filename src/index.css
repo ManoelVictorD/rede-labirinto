@@ -1,0 +1,66 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Identidade própria do Rede Labirinto: mapa de rede vivo — violeta
+     profundo de sala de operações, menta fosforescente de pacote em
+     trânsito, ciano de enlace, magenta de nó comprometido e âmbar de
+     latência. Nunca o navy/teal/âmbar da Armadaine (#0A1628/#00D4B8/
+     #FFB020) e nunca a paleta de outro projeto do programa. */
+  --color-ink: #14101f;
+  --color-panel: #1e1830;
+  --color-panel-2: #262040;
+  --color-line: #322a52;
+  --color-line-soft: #453a6e;
+  --color-mint: #5cf2a6;
+  --color-cyan: #4dd8ff;
+  --color-danger: #ff5470;
+  --color-danger-soft: #ff8ba0;
+  --color-amber: #ffc53d;
+  --color-text: #edeaf7;
+  --color-muted: #a79fc4;
+  --color-node: #8f86b8;
+  --font-display: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--color-ink);
+  color: var(--color-text);
+}
+
+body {
+  margin: 0;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Grade de fundo do cabeçalho — pontos de circuito, sem imagem externa. */
+.circuit-dots {
+  background-image: radial-gradient(rgba(92, 242, 166, 0.16) 1.2px, transparent 1.2px);
+  background-size: 26px 26px;
+}
+
+/* Animação suave do cartão de conclusão (respeita prefers-reduced-motion). */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rise-in {
+  animation: rise-in 0.35s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise-in {
+    animation: none;
+  }
+}
