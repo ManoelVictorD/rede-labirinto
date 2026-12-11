@@ -84,7 +84,7 @@ incidente em [`docs/INCIDENT-RESPONSE.md`](docs/INCIDENT-RESPONSE.md) e teste
 adversário em [`docs/TESTE-ADVERSARIO.md`](docs/TESTE-ADVERSARIO.md). CI com
 Gitleaks, `npm audit`, Trivy, Semgrep + CodeQL (`security-extended`), zizmor,
 Dependency Review, SBOM e verificação de console silencioso (A39).
-
+- **Canary token (A49):** tripwire de detecção — http://canarytokens.com/images/terms/tags/ia9ocy2h4bai5in5sseezjrbu/contact.php — se alguém acessar essa URL, um alerta vai para o e-mail de monitoramento do mantenedor.
 ## Fontes e honestidade
 
 - Os conceitos (roteamento, DNS, TTL, BGP, firewall) seguem as definições

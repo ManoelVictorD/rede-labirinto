@@ -202,3 +202,10 @@ aplica está no §6 com o motivo.
   (3 dos 4 alertas abertos lá), e a baseline A18 registra o motivo aqui
   em vez de bloquear o deploy.
 - **2026-12-10 — baseline v2.7 (A32):** Node 24.22.3 → 24.24.0 (release de segurança de 09/dez/2026, 17 CVEs) — `engines`, CI (`setup-node`), pages.yml e README; CI re-verificado verde no novo HEAD.
+
+## Canary token (A49)
+
+- **Status: PLANTADA 11/12/2026.** URL: http://canarytokens.com/images/terms/tags/ia9ocy2h4bai5in5sseezjrbu/contact.php — alerta para victorduarterabelo@gmail.com (tipo URL, nunca credencial).
+- **Como foi plantada:** token do tipo URL gerado em canarytokens.org em 11/12/2026, com o memo `rede-labirinto-readme`; URL colada no README (seção Segurança) e registrada aqui.
+- **Gatilho de revisita:** se o alerta não chegar num teste de disparo, revisar o token no canarytokens.org.
+- **NUNCA plantar canary do tipo credencial** (chave falsa): ela tripularia o A1 (Gitleaks) e enfraqueceria a detecção de segredos reais.
