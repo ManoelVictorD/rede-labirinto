@@ -7,6 +7,8 @@
  * volta ao progresso zerado, sem quebrar (A10).
  */
 
+import { LEVELS } from './engine';
+
 export interface LevelProgress {
   stars: 1 | 2 | 3;
   points: number;
@@ -32,12 +34,18 @@ function isValidProgress(value: unknown): value is Progress {
   if (typeof v.completed !== 'object' || v.completed === null || Array.isArray(v.completed)) {
     return false;
   }
+  const validIds = new Set(LEVELS.map((l) => String(l.id)));
   for (const [key, entry] of Object.entries(v.completed as Record<string, unknown>)) {
-    if (!/^\d+$/.test(key)) return false;
+    if (!validIds.has(key)) return false;
     if (typeof entry !== 'object' || entry === null) return false;
     const e = entry as Record<string, unknown>;
     if (e.stars !== 1 && e.stars !== 2 && e.stars !== 3) return false;
-    if (typeof e.points !== 'number' || !Number.isFinite(e.points) || e.points < 0) return false;
+    if (
+      typeof e.points !== 'number' ||
+      !Number.isInteger(e.points) ||
+      e.points < 0 ||
+      e.points > 2000
+    ) return false;
   }
   return true;
 }
@@ -48,7 +56,12 @@ export function loadProgress(): Progress {
     if (raw === null) return emptyProgress();
     const parsed: unknown = JSON.parse(raw);
     if (!isValidProgress(parsed)) return emptyProgress();
-    return parsed;
+    // totalPoints é recalculado, nunca confiado do storage.
+    const totalPoints = Object.values(parsed.completed).reduce(
+      (sum, entry) => sum + entry.points,
+      0,
+    );
+    return { ...parsed, totalPoints };
   } catch {
     return emptyProgress();
   }

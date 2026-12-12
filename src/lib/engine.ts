@@ -265,16 +265,20 @@ export function scoreRoute(
   evaluation: RouteEvaluation,
   hintsUsed: number,
 ): Score {
+  const hints = Number.isFinite(hintsUsed) ? Math.max(0, Math.floor(hintsUsed)) : 0;
+  if (!evaluation.valid || !Number.isFinite(evaluation.totalMs) || evaluation.totalMs <= 0) {
+    return { points: 0, stars: 1, verdict: 'Rota inválida — sem pontuação.' };
+  }
   const optimal = shortestSafeRoute(level);
   const optimalMs = optimal ? optimal.totalMs : evaluation.totalMs;
   let stars: 1 | 2 | 3 = 1;
   if (evaluation.totalMs <= optimalMs) stars = 3;
   else if (evaluation.totalMs <= Math.ceil(optimalMs * 1.5)) stars = 2;
-  if (hintsUsed > 0 && stars > 1) stars = (stars - 1) as 1 | 2;
+  if (hints > 0 && stars > 1) stars = (stars - 1) as 1 | 2;
   const extraHops = Math.max(0, evaluation.hops - level.parHops);
   const points = Math.max(
     100,
-    Math.round(1000 - evaluation.totalMs * 6 - extraHops * 40 - hintsUsed * 150),
+    Math.round(1000 - evaluation.totalMs * 6 - extraHops * 40 - hints * 150),
   );
   const verdict =
     stars === 3
@@ -300,6 +304,7 @@ export function validateLevelDef(level: LevelDef): void {
   if (!level.name || level.name.length > 60) fail('nome ausente ou longo demais.');
   if (!level.conceptId) fail('sem conceito associado.');
   if (level.nodes.length < 3) fail('precisa de ao menos 3 nós.');
+  if (level.nodes.length > 14) fail('no máximo 14 nós (enumeração de rotas).');
   const ids = new Set<string>();
   let origins = 0;
   let destinations = 0;
