@@ -205,7 +205,9 @@ aplica está no §6 com o motivo.
 
 ## Canary token (A49)
 
-- **Status: PLANTADA 11/12/2026.** URL: http://canarytokens.com/images/terms/tags/ia9ocy2h4bai5in5sseezjrbu/contact.php — alerta para victorduarterabelo@gmail.com (tipo URL, nunca credencial).
+- **Status: PLANTADA 11/12/2026.** URL: https://canarytokens.com/images/terms/tags/ia9ocy2h4bai5in5sseezjrbu/contact.php — alerta para victorduarterabelo@gmail.com (tipo URL, nunca credencial).
 - **Como foi plantada:** token do tipo URL gerado em canarytokens.org em 11/12/2026, com o memo `rede-labirinto-readme`; URL colada no README (seção Segurança) e registrada aqui.
 - **Gatilho de revisita:** se o alerta não chegar num teste de disparo, revisar o token no canarytokens.org.
 - **NUNCA plantar canary do tipo credencial** (chave falsa): ela tripularia o A1 (Gitleaks) e enfraqueceria a detecção de segredos reais.
+
+- **A46 (fuzzing):** N/A registrado na auditoria integral de 13/12/2026 — jogo local; entrada é interação do jogador no estado do jogo, sem parser de arquivo nem API externa. Se entrar parser de arquivo, descompactação ou API com dado externo, o fuzzing em CI vira obrigatório na mesma passada.
