@@ -71,3 +71,8 @@ GAPs abertos nesta data: Pentest, Mutação, Property-based, Snapshot, Dispositi
   escala 1, colorScheme light, document.fonts.ready), baseline regenerada
   com revisão visual registrada (mesma UI), diff local 0,000%,
   axe 3 graves = teto ratchet conhecido.
+- Correção CI 16/12, HEAD de design f5d7e53 (não-visual, preventiva —
+  classe provada preco 4,499%/phishing 17,175%): baseline visual
+  regenerada sobre a UI atual com revisão visual registrada, script
+  já endurecido, sem tocar interface; diff local 0,000%, axe 3 grave(s)
+  = teto ratchet conhecido.
