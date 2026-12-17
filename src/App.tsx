@@ -174,7 +174,7 @@ export default function App() {
             </div>
           </div>
         </div>
-        <nav className="mx-auto flex max-w-6xl gap-2 px-4 pb-4" aria-label="Seções do jogo">
+        <nav role="tablist" className="mx-auto flex max-w-6xl gap-2 px-4 pb-4" aria-label="Seções do jogo">
           {TABS.map((t) => (
             <button
               key={t.id}
@@ -365,6 +365,11 @@ export default function App() {
               12 redes para rotear, do primeiro pacote à rede inteira. Todos abertos desde o
               começo — volte a qualquer um para buscar as 3 estrelas.
             </p>
+            {completedCount(progress) === 0 && (
+              <p role="status" className="mt-3 rounded-xl border border-dashed border-mint px-4 py-3 text-sm text-text">
+                Nenhum nível concluído ainda — comece pelo Primeiro pacote e o progresso aparece aqui.
+              </p>
+            )}
             <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {LEVELS.map((l) => {
                 const done = progress.completed[String(l.id)];

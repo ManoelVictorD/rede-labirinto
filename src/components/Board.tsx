@@ -72,10 +72,11 @@ function motionPathOf(level: LevelDef, ids: string[]): string {
 export default function Board({ level, route, hint, completed, onNodeClick }: BoardProps) {
   const routeSet = new Set(route);
   return (
+    <div className="overflow-x-auto rounded-2xl">
     <svg
       viewBox="0 0 1000 620"
-      className="h-auto w-full rounded-2xl border border-line bg-panel"
-      role="img"
+      className="h-auto w-full min-w-[34rem] rounded-2xl border border-line bg-panel sm:min-w-0"
+      role="group"
       aria-label={`Mapa da rede do nível ${level.id}: ${level.name}`}
     >
       <defs>
@@ -169,8 +170,8 @@ export default function Board({ level, route, hint, completed, onNodeClick }: Bo
             tabIndex={0}
             aria-label={
               compromised
-                ? `Nó ${node.label}, comprometido — não pode entrar na rota`
-                : `Nó ${node.label}${inRoute ? `, salto ${position + 1} da rota` : ''}`
+                ? `${KIND_GLYPH[node.kind]}${node.label} — nó comprometido, não pode entrar na rota`
+                : `${KIND_GLYPH[node.kind]}${node.label} — nó${inRoute ? `, salto ${position + 1} da rota` : ''}`
             }
             onClick={() => onNodeClick(node.id)}
             onKeyDown={(event) => {
@@ -200,6 +201,7 @@ export default function Board({ level, route, hint, completed, onNodeClick }: Bo
               strokeDasharray={compromised ? '6 4' : undefined}
             />
             <text
+              aria-hidden="true"
               x={node.x}
               y={node.y}
               textAnchor="middle"
@@ -220,6 +222,7 @@ export default function Board({ level, route, hint, completed, onNodeClick }: Bo
               {KIND_GLYPH[node.kind]}
             </text>
             <text
+              aria-hidden="true"
               x={node.x}
               y={node.y + radius + 20}
               textAnchor="middle"
@@ -234,6 +237,7 @@ export default function Board({ level, route, hint, completed, onNodeClick }: Bo
               <g transform={`translate(${node.x + radius - 6}, ${node.y - radius + 6})`}>
                 <circle r={13} fill="#5cf2a6" />
                 <text
+                  aria-hidden="true"
                   textAnchor="middle"
                   dominantBaseline="central"
                   fontSize={14}
@@ -248,5 +252,6 @@ export default function Board({ level, route, hint, completed, onNodeClick }: Bo
         );
       })}
     </svg>
+    </div>
   );
 }

@@ -1,0 +1,33 @@
+{
+  "dir": "dist",
+  "base": "/rede-labirinto/",
+  "toolsDir": ".",
+  "baseline": "tests/visual/baseline-desktop.png",
+  "maxDiffRatio": 0.045,
+  "estados": {
+    "carregando": {
+      "atrasarPadrao": "**/*.js"
+    },
+    "vazio": {
+      "passos": [
+        {
+          "clicarTexto": "Níveis",
+          "papel": "tab"
+        },
+        {
+          "esperaTexto": "Nenhum nível concluído ainda"
+        }
+      ]
+    },
+    "erro": {
+      "passos": [
+        {
+          "clicarTexto": "Servidor"
+        },
+        {
+          "esperaTexto": "Não há enlace direto"
+        }
+      ]
+    }
+  }
+}

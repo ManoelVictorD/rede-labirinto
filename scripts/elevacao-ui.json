@@ -7,6 +7,6 @@
   "budgetBytes": 365000,
   "budgetMs": 30000,
   "maxDiffRatio": 0.02,
-  "axeMaxGraves": 3,
-  "nota": "medido 291441 bytes na elevação onda 7 (16/12/2026) + margem 25%; load teto 30000ms (CI frio); estouro reprova o CI"
+  "axeMaxGraves": 0,
+  "nota": "axe graves zerado em 17/12/2026 (QA visual 3 viewports, axe 0); budget 291441 bytes medidos na elevação onda 7 (16/12/2026) + margem 25%; load teto 30000ms (CI frio); estouro reprova o CI"
 }

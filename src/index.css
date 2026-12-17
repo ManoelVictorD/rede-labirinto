@@ -4,8 +4,7 @@
   /* Identidade própria do Rede Labirinto: mapa de rede vivo — violeta
      profundo de sala de operações, menta fosforescente de pacote em
      trânsito, ciano de enlace, magenta de nó comprometido e âmbar de
-     latência. Nunca o navy/teal/âmbar da Armadaine (#0A1628/#00D4B8/
-     #FFB020) e nunca a paleta de outro projeto do programa. */
+     latência. Nunca o navy/teal/âmbar da Armadaine e nunca a paleta de outro projeto do programa. */
   --color-ink: #14101f;
   --color-panel: #1e1830;
   --color-panel-2: #262040;
@@ -65,10 +64,9 @@ body {
   }
 }
 
-/* Personalidade onda 3 (16/12/2026): labirinto de rede — direção própria, fora do esqueleto repetido. */
-body{background-image:linear-gradient(#1e3a8a14 1px,transparent 1px),linear-gradient(90deg,#1e3a8a14 1px,transparent 1px);background-size:40px 40px}
-h1,h2{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:-.02em}
-section,article,.card,.cartao{border-radius:6px}
-button,.botao{border-radius:6px}
-header{border-bottom:4px solid #1e3a8a}
-table{display:block;max-width:100%;overflow-x:auto}
+/* Refinamento de personalidade (17/12/2026): sala de operações —
+   grade de circuito sutil nos tokens da identidade (violeta/menta),
+   título em Space Grotesk e brilho de enlace no cabeçalho. Substitui
+   a camada parametrizada da onda 3 (azul fora da identidade). */
+body { background-image: linear-gradient(rgba(92,242,166,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(77,216,255,0.05) 1px, transparent 1px); background-size: 44px 44px; }
+header { border-bottom: 2px solid rgba(92,242,166,0.45); }
