@@ -7,6 +7,9 @@ on:
     branches: [main]
   schedule:
     - cron: '0 8 * * 0'
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -22,6 +25,6 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 24.24.0
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - name: Fuzz dedicado (storage + engine)
         run: npx vitest run tests/fuzz.test.ts
