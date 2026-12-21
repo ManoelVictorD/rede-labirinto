@@ -72,10 +72,10 @@ function motionPathOf(level: LevelDef, ids: string[]): string {
 export default function Board({ level, route, hint, completed, onNodeClick }: BoardProps) {
   const routeSet = new Set(route);
   return (
-    <div className="overflow-x-auto rounded-2xl">
+    <div className="min-w-0 rounded-2xl">
     <svg
       viewBox="0 0 1000 620"
-      className="h-auto w-full min-w-[34rem] rounded-2xl border border-line bg-panel sm:min-w-0"
+      className="block h-auto w-full max-w-full rounded-2xl border border-line bg-panel"
       role="group"
       aria-label={`Mapa da rede do nível ${level.id}: ${level.name}`}
     >

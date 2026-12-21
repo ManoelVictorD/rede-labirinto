@@ -174,7 +174,7 @@ export default function App() {
             </div>
           </div>
         </div>
-        <nav role="tablist" className="mx-auto flex max-w-6xl gap-2 px-4 pb-4" aria-label="Seções do jogo">
+        <nav role="tablist" className="mx-auto flex max-w-6xl flex-wrap gap-2 px-4 pb-4" aria-label="Seções do jogo">
           {TABS.map((t) => (
             <button
               key={t.id}

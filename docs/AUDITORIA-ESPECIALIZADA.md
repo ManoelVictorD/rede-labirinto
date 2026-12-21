@@ -42,3 +42,25 @@ parecidos e diferenciação em `docs/DESIGN.md`.
 - Causa/correcao: gh-workflows-ativos: workflow CI estava disabled_manually e foi reativado via API (PUT actions/workflows/<id>/enable) antes deste push; matriz CodeQL conferida com javascript-typescript (security-extended, build-mode none, category por linguagem). Race de caminho em scripts/format-check.mjs e scripts/lint-real.mjs corrigida com Dirent (withFileTypes) + leitura por fd com O_NOFOLLOW/fstatSync, executados localmente.
 - Verificacao: diff conferido arquivo a arquivo, scripts alterados executados localmente quando aplicavel e CI no HEAD deste commit acompanhado ate concluir; alertas CodeQL nao-Scorecard abertos conferidos apos o run.
 - AUD-01..09: PASSA na ultima ocorrencia registrada (auditoria de 2026-12-19), sem regressao introduzida por esta correcao.
+
+## Auditoria especializada 2026-12-21 05:30 -03 — Frente C (AUD-02 layout visual / A149)
+
+Erro medido ao vivo nas Pages em 320px: overflow horizontal de 36px; botão Como jogar de 283px até 356px (nav de abas flex sem quebra) e SVG do tabuleiro de 16px até 560px (largura mínima fixa de 34rem).
+Correção de raiz na mesma passada: nav de abas com flex-wrap; SVG responsivo com viewBox, w-full e max-w-full, sem largura mínima fixa, contêiner com min-width:0.
+Regressão nomeada pelo erro: `tests/overflow-nav-svg-320.test.ts`.
+Verificação renderizada local pós-correção (build local, larguras
+320/390/768/1024/1440): overflow horizontal 0px nas cinco larguras,
+console sem erro novo, captura de 320px olhada como espectador.
+Suíte local: vitest 68/68 testes verdes.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-01 Design/personalidade | PASSA (mantido) | Sem mudança de identidade nesta correção; veredito mantido da última ocorrência registrada e da base de 2026-12-21 04:40, sem reauditoria nesta frente. |
+| AUD-02 Layout visual | PASSA (pós-correção) | Overflow em 320px zerado na verificação renderizada local nas cinco larguras, captura de 320px olhada; correção de raiz descrita acima, sem corte de conteúdo. |
+| AUD-03 UX/navegação/responsivo | PASSA (mantido) | Responsividade em 320px restabelecida pela correção; demais itens mantidos da última ocorrência/base 04:40. |
+| AUD-04 Acessibilidade/performance visual | PASSA (mantido) | Região rolável focável e nomeada quando aplicável; demais itens mantidos da última ocorrência/base 04:40. |
+| AUD-05 Front-end/console | PASSA (mantido) | Console sem erro novo nas cinco larguras; suíte local verde. |
+| AUD-06 Back-end/API/dados/segurança | PASSA (mantido) | Sem mudança de contrato, dado ou superfície de segurança; veredito mantido da última ocorrência/base 04:40. |
+| AUD-07 Full-stack/integração | PASSA (mantido) | Fluxo principal renderizado nas cinco larguras; suíte local verde. |
+| AUD-08 Arsenal/referências aplicadas | PASSA (mantido) | Cadeia referência→decisão→evidência já registrada neste documento e em `docs/DESIGN.md`; sem alteração nesta frente. |
+| AUD-09 Cético independente | PASSA (mantido) | Segunda verificação: medição renderizada pós-correção confere o erro nomeado zerado; nenhum PASSA novo sem evidência nesta seção. |
