@@ -2,23 +2,22 @@
 // nada pela metade"). Fecha as linhas GAP da docs/MATRIZ-TESTES.md com
 // teste real executando nesta suite do CI, so com a biblioteca padrao.
 // Camadas cobertas aqui: Property-based, Dispositivo, Responsivo, i18n.
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
-const itLongo = (nome, fn) => it(nome, fn, 60000);
+import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 
 import { dirname, join, resolve } from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 
-const CFG = {"repo": "rede-labirinto", "rootRel": "..", "html": "index.html", "cssFiles": ["a11y-elevacao.css", "public/boot.css", "src/index.css"], "dataFiles": [], "storageKeys": [], "sw": [], "manifest": [], "enginesNode": ">=24.24.0", "snapshotFile": null, "budgetGzip": 0};
+const CFG: { repo: string; rootRel: string; html: string | null; cssFiles: string[]; dataFiles: string[]; storageKeys: string[]; sw: string[]; manifest: string[]; enginesNode: string | null | undefined; snapshotFile: string | null; budgetGzip: number } = {"repo": "rede-labirinto", "rootRel": "..", "html": "index.html", "cssFiles": ["a11y-elevacao.css", "public/boot.css", "src/index.css"], "dataFiles": [], "storageKeys": [], "sw": [], "manifest": [], "enginesNode": ">=24.24.0", "snapshotFile": null, "budgetGzip": 0};
 const ROOT = process.env.ESP14_ROOT
   ? resolve(process.env.ESP14_ROOT)
   : resolve(dirname(fileURLToPath(import.meta.url)), CFG.rootRel);
-const ler = (rel) => readFileSync(join(ROOT, rel), "utf8");
-const existe = (rel) => existsSync(join(ROOT, rel));
+const ler = (rel: string) => readFileSync(join(ROOT, rel), "utf8");
+const existe = (rel: string) => existsSync(join(ROOT, rel));
 const html = CFG.html && existe(CFG.html) ? ler(CFG.html) : "";
 const css = CFG.cssFiles.filter(existe).map(ler).join("\n");
-function arquivos(dir, exts, acc = []) {
+function arquivos(dir: string, exts: string[], acc: string[] = []) {
   const abs = join(ROOT, dir);
   if (!existsSync(abs)) return acc;
   for (const nome of readdirSync(abs)) {
@@ -31,12 +30,13 @@ function arquivos(dir, exts, acc = []) {
   return acc;
 }
 const codigo = arquivos("", [".js", ".mjs", ".ts", ".tsx"])
-  .filter((f) => !/(^|\/)(tests?|__tests__)\//.test(f) && !f.includes("scripts/"))
+  .filter((f) => !/(^|\/)(tests?|__tests__)\//.test(f) && !f.includes("scripts/")
+    && !/\.(test|spec)\.[^.]+$/.test(f) && !f.includes("adversarial"))
   .slice(0, 400)
   .map((f) => { try { return ler(f); } catch { return ""; } })
   .join("\n");
 // PRNG com semente fixa: a mesma semente reexecuta a mesma falha (A159).
-function rng(semente) {
+function rng(semente: number) {
   let a = semente >>> 0;
   return () => {
     a |= 0; a = (a + 0x6d2b79f5) | 0;
@@ -66,6 +66,7 @@ describe("ESP-14 property-based com semente fixa", () => {
     for (const m of html.matchAll(/(?:href|src)="([^"#]+)"/g)) {
       const alvo = m[1];
       if (/^(https?:|mailto:|tel:|data:|javascript:)/.test(alvo)) continue;
+      if (alvo.includes("%")) continue; // placeholder de build (%BASE_URL%)
       const limpo = alvo.split("?")[0].replace(/^\//, "");
       if (!limpo || limpo.endsWith("/")) continue;
       const candidatos = [limpo, baseDir ? `${baseDir}/${limpo}` : limpo,
@@ -109,4 +110,4 @@ describe("ESP-14 i18n pt-BR", () => {
   });
 });
 
-void [html, css, codigo, rng];
+export const __esp14 = [html, css, codigo, rng];
