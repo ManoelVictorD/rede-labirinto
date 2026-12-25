@@ -131,7 +131,7 @@ export function evaluateRoute(level: LevelDef, route: string[]): RouteEvaluation
     return fail('A rota precisa ter pelo menos a origem e o destino.');
   }
   if (route.length - 1 > MAX_ROUTE_HOPS) {
-    return fail(`A rota passa de ${MAX_ROUTE_HOPS} saltos — o pacote morre por TTL.`);
+    return fail(`A rota passa de ${MAX_ROUTE_HOPS} saltos, o pacote morre por TTL.`);
   }
   const origin = originNode(level);
   const destination = destinationNode(level);
@@ -147,12 +147,12 @@ export function evaluateRoute(level: LevelDef, route: string[]): RouteEvaluation
   for (let i = 0; i < route.length; i++) {
     const id = route[i];
     if (typeof id !== 'string' || id.length === 0) return fail('A rota tem um nó inválido.');
-    if (seen.has(id)) return fail(`O nó "${id}" aparece duas vezes — rota com loop não vale.`);
+    if (seen.has(id)) return fail(`O nó "${id}" aparece duas vezes, rota com loop não vale.`);
     seen.add(id);
     const node = nodeById(level, id);
     if (!node) return fail(`O nó "${id}" não existe neste nível.`);
     if (node.kind === 'comprometido') {
-      return fail(`O nó "${node.label}" está comprometido — passar por ele entrega o pacote.`);
+      return fail(`O nó "${node.label}" está comprometido, passar por ele entrega o pacote.`);
     }
     if (node.kind === 'firewall') firewallMs += FIREWALL_COST_MS;
     if (node.kind === 'dns' && dnsBonusMs === 0) dnsBonusMs = DNS_BONUS_MS;
@@ -267,7 +267,7 @@ export function scoreRoute(
 ): Score {
   const hints = Number.isFinite(hintsUsed) ? Math.max(0, Math.floor(hintsUsed)) : 0;
   if (!evaluation.valid || !Number.isFinite(evaluation.totalMs) || evaluation.totalMs <= 0) {
-    return { points: 0, stars: 1, verdict: 'Rota inválida — sem pontuação.' };
+    return { points: 0, stars: 1, verdict: 'Rota inválida, sem pontuação.' };
   }
   const optimal = shortestSafeRoute(level);
   const optimalMs = optimal ? optimal.totalMs : evaluation.totalMs;
@@ -282,10 +282,10 @@ export function scoreRoute(
   );
   const verdict =
     stars === 3
-      ? 'Rota ótima — o pacote chegou pelo caminho mais rápido e seguro.'
+      ? 'Rota ótima, o pacote chegou pelo caminho mais rápido e seguro.'
       : stars === 2
-        ? 'Rota boa — chegou dentro do orçamento, mas existe um caminho mais rápido.'
-        : 'Rota válida — chegou, mas dá para rotear bem melhor. Tente de novo.';
+        ? 'Rota boa, chegou dentro do orçamento, mas existe um caminho mais rápido.'
+        : 'Rota válida, chegou, mas dá para rotear bem melhor. Tente de novo.';
   return { points, stars, verdict };
 }
 
@@ -320,13 +320,13 @@ export function validateLevelDef(level: LevelDef): void {
   if (level.edges.length < 2) fail('precisa de ao menos 2 enlaces.');
   const seenEdge = new Set<string>();
   for (const e of level.edges) {
-    if (!ids.has(e.a) || !ids.has(e.b)) fail(`enlace para nó inexistente: ${e.a}–${e.b}.`);
+    if (!ids.has(e.a) || !ids.has(e.b)) fail(`enlace para nó inexistente: ${e.a} a ${e.b}.`);
     if (e.a === e.b) fail(`enlace de um nó para ele mesmo: ${e.a}.`);
     const key = [e.a, e.b].sort().join('|');
-    if (seenEdge.has(key)) fail(`enlace duplicado: ${e.a}–${e.b}.`);
+    if (seenEdge.has(key)) fail(`enlace duplicado: ${e.a} a ${e.b}.`);
     seenEdge.add(key);
     if (!Number.isInteger(e.latency) || e.latency < 1 || e.latency > 200) {
-      fail(`latência inválida no enlace ${e.a}–${e.b}: ${e.latency}.`);
+      fail(`latência inválida no enlace ${e.a} a ${e.b}: ${e.latency}.`);
     }
   }
   if (!Number.isInteger(level.budgetMs) || level.budgetMs < 1) fail('orçamento inválido.');
@@ -387,7 +387,7 @@ export const LEVELS: LevelDef[] = [
   {
     id: 2,
     name: 'Nó comprometido',
-    intro: 'Um nó da rede foi invadido. O atalho por ele é tentador — e é uma armadilha.',
+    intro: 'Um nó da rede foi invadido. O atalho por ele é tentador, e é uma armadilha.',
     conceptId: 'no-comprometido',
     budgetMs: 45,
     parHops: 3,
@@ -481,7 +481,7 @@ export const LEVELS: LevelDef[] = [
   {
     id: 6,
     name: 'O relógio do TTL',
-    intro: 'Cada salto gasta 1 de TTL. Com TTL 3, o pacote morre no quarto salto — planeje curto.',
+    intro: 'Cada salto gasta 1 de TTL. Com TTL 3, o pacote morre no quarto salto, planeje curto.',
     conceptId: 'ttl',
     budgetMs: 30,
     parHops: 3,
@@ -508,7 +508,7 @@ export const LEVELS: LevelDef[] = [
   {
     id: 7,
     name: 'Dois provedores',
-    intro: 'O provedor Beta parece barato no primeiro salto — mas o resto do caminho é caro. O BGP escolhe por política, não por palpite.',
+    intro: 'O provedor Beta parece barato no primeiro salto, mas o resto do caminho é caro. O BGP escolhe por política, não por palpite.',
     conceptId: 'bgp',
     budgetMs: 40,
     parHops: 3,
@@ -530,7 +530,7 @@ export const LEVELS: LevelDef[] = [
   {
     id: 8,
     name: 'Malha com redundância',
-    intro: 'Na malha há vários caminhos — e o centro está comprometido. Redundância só vale se o desvio for seguro.',
+    intro: 'Na malha há vários caminhos, e o centro está comprometido. Redundância só vale se o desvio for seguro.',
     conceptId: 'redundancia',
     budgetMs: 35,
     parHops: 3,
@@ -563,7 +563,7 @@ export const LEVELS: LevelDef[] = [
   {
     id: 9,
     name: 'Congestionamento',
-    intro: 'O enlace do norte está congestionado: 40 ms parados no trânsito. O desvio pelo sul é mais longo em saltos — e mais rápido.',
+    intro: 'O enlace do norte está congestionado: 40 ms parados no trânsito. O desvio pelo sul é mais longo em saltos, e mais rápido.',
     conceptId: 'congestionamento',
     budgetMs: 30,
     parHops: 3,
@@ -589,7 +589,7 @@ export const LEVELS: LevelDef[] = [
   {
     id: 10,
     name: 'Corredor blindado',
-    intro: 'O único caminho livre passa por dois firewalls. A inspeção custa tempo — mas o desvio está comprometido.',
+    intro: 'O único caminho livre passa por dois firewalls. A inspeção custa tempo, mas o desvio está comprometido.',
     conceptId: 'firewall',
     budgetMs: 60,
     parHops: 3,

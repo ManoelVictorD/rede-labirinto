@@ -89,7 +89,7 @@ export default function App() {
     if (!node) return;
     if (node.kind === 'comprometido') {
       setMessage(
-        `O nó "${node.label}" está comprometido — um atacante controla ele. Passar por aqui entrega o pacote. Desvie.`,
+        `O nó "${node.label}" está comprometido, um atacante controla ele. Passar por aqui entrega o pacote. Desvie.`,
       );
       return;
     }
@@ -107,7 +107,7 @@ export default function App() {
       return;
     }
     if (route.includes(id)) {
-      setMessage('Esse nó já está na rota — rota com loop não vale. Clique no nó anterior para desfazer.');
+      setMessage('Esse nó já está na rota, rota com loop não vale. Clique no nó anterior para desfazer.');
       return;
     }
     const edge = level.edges.find(
@@ -137,7 +137,7 @@ export default function App() {
   function handleHint(): void {
     const best = hintRoute(level);
     if (!best) {
-      setMessage('Não há rota segura neste nível — isso é um defeito do nível, não seu. Avise no GitHub.');
+      setMessage('Não há rota segura neste nível, isso é um defeito do nível, não seu. Avise no GitHub.');
       return;
     }
     setHint(best);
@@ -157,7 +157,7 @@ export default function App() {
               Rede <span className="text-mint">Labirinto</span>
             </h1>
             <p className="mt-1 max-w-xl text-sm text-muted">
-              Conecte a origem ao destino desviando de nós comprometidos — e aprenda como a
+              Conecte a origem ao destino desviando de nós comprometidos, e aprenda como a
               internet realmente roteia seus pacotes.
             </p>
           </div>
@@ -243,7 +243,7 @@ export default function App() {
               <div className="rounded-xl border border-line bg-panel px-4 py-3">
                 <p className="text-xs text-muted">Rota ótima (referência)</p>
                 <p className="font-mono text-xl font-bold text-mint">
-                  {optimal ? `${optimal.totalMs} ms` : '—'}
+                  {optimal ? `${optimal.totalMs} ms` : '-'}
                 </p>
               </div>
               <div className="rounded-xl border border-line bg-panel px-4 py-3">
@@ -363,11 +363,11 @@ export default function App() {
             <h2 className="text-2xl font-bold">Todos os níveis</h2>
             <p className="mt-1 text-sm text-muted">
               12 redes para rotear, do primeiro pacote à rede inteira. Todos abertos desde o
-              começo — volte a qualquer um para buscar as 3 estrelas.
+              começo, volte a qualquer um para buscar as 3 estrelas.
             </p>
             {completedCount(progress) === 0 && (
               <p role="status" className="mt-3 rounded-xl border border-dashed border-mint px-4 py-3 text-sm text-text">
-                Nenhum nível concluído ainda — comece pelo Primeiro pacote e o progresso aparece aqui.
+                Nenhum nível concluído ainda, comece pelo Primeiro pacote e o progresso aparece aqui.
               </p>
             )}
             <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -409,7 +409,7 @@ export default function App() {
             <h2 className="text-2xl font-bold">Aprender redes jogando</h2>
             <p className="mt-1 max-w-2xl text-sm text-muted">
               Cada conceito abaixo aparece como mecânica dentro do jogo. Leia antes ou depois de
-              jogar — o jogo ensina o mesmo conteúdo na prática, nível a nível.
+              jogar, o jogo ensina o mesmo conteúdo na prática, nível a nível.
             </p>
             <div className="mt-4 grid gap-3 lg:grid-cols-2">
               {CONCEPTS.map((c) => (
@@ -452,13 +452,13 @@ export default function App() {
               <div className="rounded-2xl border border-line bg-panel p-5">
                 <h3 className="text-lg font-bold text-mint">Legenda dos nós</h3>
                 <ul className="mt-2 space-y-2 text-sm">
-                  <li><span className="font-mono font-bold text-mint">O</span> — origem: onde o pacote nasce.</li>
-                  <li><span className="font-mono font-bold text-cyan">D</span> — destino: onde o pacote precisa chegar.</li>
-                  <li><span className="font-mono font-bold">R</span> — roteador: decide o próximo salto.</li>
-                  <li><span className="font-mono font-bold">S</span> — switch: liga os nós da rede local.</li>
-                  <li><span className="font-mono font-bold text-amber">DNS</span> — resolve o nome e dá 10 ms de economia (cache).</li>
-                  <li><span className="font-mono font-bold text-amber">FW</span> — firewall: inspeciona e soma 15 ms.</li>
-                  <li><span className="font-mono font-bold text-danger">X</span> — nó comprometido: proibido, sempre.</li>
+                  <li><span className="font-mono font-bold text-mint">O</span>, origem: onde o pacote nasce.</li>
+                  <li><span className="font-mono font-bold text-cyan">D</span>, destino: onde o pacote precisa chegar.</li>
+                  <li><span className="font-mono font-bold">R</span>, roteador: decide o próximo salto.</li>
+                  <li><span className="font-mono font-bold">S</span>, switch: liga os nós da rede local.</li>
+                  <li><span className="font-mono font-bold text-amber">DNS</span>, resolve o nome e dá 10 ms de economia (cache).</li>
+                  <li><span className="font-mono font-bold text-amber">FW</span>, firewall: inspeciona e soma 15 ms.</li>
+                  <li><span className="font-mono font-bold text-danger">X</span>, nó comprometido: proibido, sempre.</li>
                 </ul>
               </div>
               <div className="rounded-2xl border border-line bg-panel p-5">
@@ -466,7 +466,7 @@ export default function App() {
                 <p className="mt-2 text-sm text-muted">
                   3 estrelas para a rota ótima (a mais rápida e segura) sem dica; 2 estrelas até
                   50% acima da ótima; 1 estrela para qualquer rota válida. Cada dica custa 150
-                  pontos e uma estrela. O progresso fica só no seu aparelho — nada é enviado a
+                  pontos e uma estrela. O progresso fica só no seu aparelho, nada é enviado a
                   servidor nenhum.
                 </p>
               </div>
@@ -474,7 +474,7 @@ export default function App() {
                 <h3 className="text-lg font-bold text-mint">TTL</h3>
                 <p className="mt-2 text-sm text-muted">
                   Alguns níveis mostram um TTL: é o número máximo de saltos do pacote. Passe
-                  dele e o pacote é descartado antes de chegar — igual ao TTL real, que impede
+                  dele e o pacote é descartado antes de chegar, igual ao TTL real, que impede
                   pacotes perdidos de circularem para sempre.
                 </p>
               </div>
@@ -486,12 +486,12 @@ export default function App() {
       <footer className="border-t border-line">
         <div className="mx-auto max-w-6xl px-4 py-6 text-xs text-muted">
           <p>
-            Rede Labirinto — jogo educativo gratuito, em pt-BR, 100% local: sem conta, sem
+            Rede Labirinto, jogo educativo gratuito, em pt-BR, 100% local: sem conta, sem
             coleta de dados, sem envio a servidor. O progresso fica no seu navegador.
           </p>
           <p className="mt-1">
             Código aberto (MIT) em github.com/ManoelVictorD/rede-labirinto · As latências do
-            jogo são valores de jogo para ensinar os conceitos — não são medições de rede real.
+            jogo são valores de jogo para ensinar os conceitos, não são medições de rede real.
           </p>
         </div>
       </footer>

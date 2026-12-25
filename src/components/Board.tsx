@@ -170,8 +170,8 @@ export default function Board({ level, route, hint, completed, onNodeClick }: Bo
             tabIndex={0}
             aria-label={
               compromised
-                ? `${KIND_GLYPH[node.kind]}${node.label} — nó comprometido, não pode entrar na rota`
-                : `${KIND_GLYPH[node.kind]}${node.label} — nó${inRoute ? `, salto ${position + 1} da rota` : ''}`
+                ? `${KIND_GLYPH[node.kind]}${node.label}, nó comprometido, não pode entrar na rota`
+                : `${KIND_GLYPH[node.kind]}${node.label}, nó${inRoute ? `, salto ${position + 1} da rota` : ''}`
             }
             onClick={() => onNodeClick(node.id)}
             onKeyDown={(event) => {
