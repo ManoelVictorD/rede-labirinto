@@ -17,8 +17,8 @@ describe('App', () => {
   it('completa o nível 1 clicando nos nós e mostra o cartão de conclusão', async () => {
     const user = userEvent.setup();
     render(<App />);
-    await user.click(screen.getByRole('button', { name: /Roteador A — nó/ }));
-    await user.click(screen.getByRole('button', { name: /Servidor — nó/ }));
+    await user.click(screen.getByRole('button', { name: /Roteador A, nó/ }));
+    await user.click(screen.getByRole('button', { name: /Servidor, nó/ }));
     await user.click(screen.getByRole('button', { name: /Enviar rota/ }));
     expect(await screen.findByText(/Pacote entregue/)).toBeInTheDocument();
     expect(screen.getByText(/844 pontos/)).toBeInTheDocument();

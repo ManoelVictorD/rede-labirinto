@@ -101,9 +101,9 @@ try {
     // Voltar a Jogar e completar o nível 1 (caminho principal): origem ->
     // Roteador A -> Servidor -> Enviar rota.
     await page.getByRole('tab', { name: 'Jogar', exact: true }).click();
-    await page.getByRole('button', { name: /Roteador A — nó/ }).click();
+    await page.getByRole('button', { name: /Roteador A, nó/ }).click();
     await page.waitForTimeout(400);
-    await page.getByRole('button', { name: /Servidor — nó/ }).click();
+    await page.getByRole('button', { name: /Servidor, nó/ }).click();
     await page.waitForTimeout(400);
     await page.getByRole('button', { name: /Enviar rota/ }).click();
     await page.waitForTimeout(1200);
