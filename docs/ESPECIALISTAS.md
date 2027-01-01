@@ -50,3 +50,29 @@ Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `b3c375cabc4b` relid
 Base ae39aae33dbe1e97a33c0d61e1795365ac071f8a. docs/DESKTOP.md neste repo é molde de referência, não entrega: por isso o desktop não vira superfície.
 
 Vereditos com a busca feita: ESP-08 N/A, nenhum Electron ou Tauri nos manifestos e nenhuma janela própria com dado sensível, o jogo é página web local. ESP-09 N/A, nó comprometido aqui é peça do tabuleiro, não aparelho em rede. ESP-10 PASSA, caixa-preta no tabuleiro abrindo e julgando a rota, caixa-branca em latência, custo de firewall e bônus de DNS em docs/SLO.md. ESP-11 N/A, sem conta nem identificador de pessoa, progresso só no navegador. ESP-12 PASSA, padrão TypeScript em docs/CODIFICACAO-SEGURA.md e ESLint do repositório como cobrança automática. ESP-13 N/A, nenhum operador e nenhum dado pessoal tratado em nome de terceiro. ESP-14 PASSA, MC/DC de evaluateRoute em tests/a200-especialistas.test.ts: origem, destino e nó comprometido invalidam a rota cada um por si.
+
+## ESP-15 a ESP-21 (2027-01-01)
+
+| Disciplina | Veredito |
+|---|---|
+| ESP-15 performance | N/A |
+| ESP-16 acessibilidade | PASSA |
+| ESP-17 código limpo | PASSA |
+| ESP-18 documentação e DX | PASSA |
+| ESP-19 release e supply chain | PASSA |
+| ESP-20 observabilidade | PASSA |
+| ESP-21 dados, ML e IA | N/A |
+
+Performance, ESP-15, N/A por ausência nomeada: tabuleiro e conceitos são desenho vetorial da interface; busca sem img, picture ou fundo raster de conteúdo, restando ícone e baseline visual fora da página.
+
+Acessibilidade, ESP-16, PASSA aplicada: Jogar, Níveis, Aprender e Como jogar passaram a nomear a aba no título da página a cada troca, sem nível, rota ou progresso de quem joga no título.
+
+Código limpo, ESP-17, PASSA aplicada: o goto da QA visual que retornava nulo em silêncio virou aviso nomeado com a causa; armazenamento, topo em iframe e console-check já justificavam no lugar, e o check-links declara o arquivo pulado.
+
+Documentação, ESP-18, PASSA aplicada: .env.example novo lista CHROME_PATH, CHROMIUM_EXECUTABLE, ESP14_ROOT, QA_VISUAL_SHOTS e CI levantados do código; .gitignore já protegia .env e variantes.
+
+Supply chain, ESP-19, PASSA conferida no ci.yml: dependency review em pull request, severidade high reprovando, SHA completo da action.
+
+Observabilidade, ESP-20, PASSA aplicada: critério de chamado do labirinto no SLO, rota sem avaliação com correção executável e conceito ensinado errado juntos antes de interromper alguém.
+
+Dados e IA, ESP-21, N/A: custo de rota, firewall e DNS são aritmética determinística do motor; sem treino, inferência, embedding ou biblioteca de modelo, não há esquema de treino ou serviço.

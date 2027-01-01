@@ -18,3 +18,13 @@ bem definida; detalhe interno sem sintoma vai para painel e
 registro de investigação, sem chamado por cada variação interna.
 Falha escondida por repetição automática conta como causa a
 investigar no sinal interno, mesmo com a tela ainda respondendo.
+
+## Quando chamar uma pessoa (ESP-20, 2027-01-01)
+
+No labirinto, interromper alguém pede três sinais juntos: a rota
+para de ser avaliada ou o nível trava para quem joga, existe correção
+executável agora (reverter a entrega, consertar o motor de rotas ou
+restaurar o progresso local) e a frustração é visível, com conceito de
+rede ensinado errado pelo caminho. Dica cara demais, estrela difícil
+e erro de QA sem sintoma na tela vão para registro e painel, para
+ajuste calmo na próxima revisão.

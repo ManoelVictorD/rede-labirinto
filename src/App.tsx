@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Board from './components/Board';
 import { CONCEPTS, conceptById } from './lib/concepts';
 import {
@@ -59,6 +59,10 @@ function starsText(stars: number): string {
 
 export default function App() {
   const [tab, setTab] = useState<Tab>('jogar');
+  useEffect(() => {
+    const label = TABS.find((item) => item.id === tab)?.label ?? 'Jogar';
+    document.title = `${label} | Rede Labirinto: aprenda redes jogando`;
+  }, [tab]);
   const [levelId, setLevelId] = useState(1);
   const [route, setRoute] = useState<string[]>(['origem']);
   const [hintsUsed, setHintsUsed] = useState(0);
